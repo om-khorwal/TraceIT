@@ -1,0 +1,22 @@
+<h2>Login</h2>
+
+<%= form_with url: new_session_path, scope: nil, local: true do %>
+  <div style="max-width:480px;">
+    <div>
+      <%= label_tag :email, "Email" %><br>
+      <%= email_field_tag :email, nil, required: true %>
+    </div>
+
+    <div>
+      <%= label_tag :password, "Password" %><br>
+      <%= password_field_tag :password, nil, required: true %>
+    </div>
+
+    <div style="margin-top:12px;">
+      <%= submit_tag "Login", class: "btn" %>
+    </div>
+  </div>
+<% end %>
+
+<hr>
+<p>Don't have an account? <%= link_to "Sign up", new_registration_path %></p>

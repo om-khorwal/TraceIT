@@ -1,0 +1,49 @@
+<h2>Edit Profile</h2>
+
+<%= form_with url: dashboard_profile_path, method: :put, local: true do |f| %>
+  <fieldset style="max-width:800px;">
+    <legend>Brand</legend>
+    <div>
+      <%= label_tag 'brand[name]', 'Brand Name' %><br>
+      <%= text_field_tag 'brand[name]', @current_user.brand.name, required: true %>
+    </div>
+
+    <div>
+      <%= label_tag 'brand[contact_person]', 'Contact Person' %><br>
+      <%= text_field_tag 'brand[contact_person]', @current_user.brand.contact_person %>
+    </div>
+
+    <div>
+      <%= label_tag 'brand[contact_number]', 'Contact Number' %><br>
+      <%= text_field_tag 'brand[contact_number]', @current_user.brand.contact_number %>
+    </div>
+
+    <div>
+      <%= label_tag 'brand[address]', 'Address' %><br>
+      <%= text_area_tag 'brand[address]', @current_user.brand.address, rows: 3 %>
+    </div>
+
+    <div>
+      <%= label_tag 'brand[pincode]', 'PIN Code' %><br>
+      <%= text_field_tag 'brand[pincode]', @current_user.brand.pincode %>
+    </div>
+  </fieldset>
+
+  <fieldset style="max-width:800px; margin-top:12px;">
+    <legend>Owner</legend>
+    <div>
+      <%= label_tag 'user[name]', 'Your Name' %><br>
+      <%= text_field_tag 'user[name]', @current_user.name %>
+    </div>
+
+    <div>
+      <%= label_tag 'user[phone]', 'Phone' %><br>
+      <%= telephone_field_tag 'user[phone]', @current_user.phone %>
+    </div>
+  </fieldset>
+
+  <div style="margin-top:12px;">
+    <%= submit_tag "Save changes", class: "btn" %>
+    <%= link_to "Cancel", dashboard_profile_path, style: "margin-left:8px;" %>
+  </div>
+<% end %>
