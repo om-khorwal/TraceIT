@@ -1,68 +1,83 @@
-<h2>Brand Signup</h2>
+<div class="max-w-9xl mx-auto py-16 px-6">
+  <h2 class="text-3xl font-bold mb-10 text-center text-gray-900">Brand Signup</h2>
 
-<%= form_with url: registrations_path, local: true do |f| %>
-  <fieldset style="max-width:640px;">
-    <legend>Brand details</legend>
+  <%= form_with url: registrations_path, local: true do |f| %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      
+      <!-- Brand -->
+      <fieldset class="border rounded-xl p-8 bg-white shadow-lg">
+        <legend class="font-semibold text-xl text-gray-800 mb-6">Brand details</legend>
 
-    <div>
-      <%= label_tag :name, "Brand Name" %><br>
-      <%= text_field_tag :name, nil, required: true %>
+        <div class="space-y-5">
+          <div>
+            <%= label_tag "brand[name]", "Brand Name", class: "block text-sm font-medium text-gray-700" %>
+            <%= text_field_tag "brand[name]", nil, class: "mt-1 w-full border rounded-lg p-3 focus:ring-indigo-500 focus:border-indigo-500" %>
+          </div>
+
+          <div>
+            <%= label_tag "brand[contact_person]", "Contact Person", class: "block text-sm font-medium text-gray-700" %>
+            <%= text_field_tag "brand[contact_person]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "brand[contact_number]", "Contact Number", class: "block text-sm font-medium text-gray-700" %>
+            <%= telephone_field_tag "brand[contact_number]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "brand[email]", "Brand Email", class: "block text-sm font-medium text-gray-700" %>
+            <%= email_field_tag "brand[email]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "brand[address]", "Address", class: "block text-sm font-medium text-gray-700" %>
+            <%= text_area_tag "brand[address]", nil, rows: 3, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "brand[pincode]", "PIN Code", class: "block text-sm font-medium text-gray-700" %>
+            <%= text_field_tag "brand[pincode]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- User -->
+      <fieldset class="border rounded-xl p-8 bg-white shadow-lg">
+        <legend class="font-semibold text-xl text-gray-800 mb-6">Account Owner</legend>
+
+        <div class="space-y-5">
+          <div>
+            <%= label_tag "user[name]", "Your Name", class: "block text-sm font-medium text-gray-700" %>
+            <%= text_field_tag "user[name]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "user[email]", "Your Email", class: "block text-sm font-medium text-gray-700" %>
+            <%= email_field_tag "user[email]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "user[phone]", "Phone", class: "block text-sm font-medium text-gray-700" %>
+            <%= telephone_field_tag "user[phone]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "user[password]", "Password", class: "block text-sm font-medium text-gray-700" %>
+            <%= password_field_tag "user[password]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+
+          <div>
+            <%= label_tag "user[password_confirmation]", "Confirm Password", class: "block text-sm font-medium text-gray-700" %>
+            <%= password_field_tag "user[password_confirmation]", nil, class: "mt-1 w-full border rounded-lg p-3" %>
+          </div>
+        </div>
+      </fieldset>
     </div>
 
-    <div>
-      <%= label_tag :contact_person, "Contact Person" %><br>
-      <%= text_field_tag :contact_person, nil, required: true %>
+    <!-- Submit + Link -->
+    <div class="mt-10 flex items-center justify-between">
+      <%= submit_tag "Sign Up", class: "px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow hover:bg-indigo-700" %>
+      <%= link_to "Already have an account? Login", new_session_path, class: "text-sm text-indigo-600 hover:underline" %>
     </div>
-
-    <div>
-      <%= label_tag :contact_number, "Contact Number" %><br>
-      <%= text_field_tag :contact_number, nil %>
-    </div>
-
-    <div>
-      <%= label_tag :email, "Brand Email" %><br>
-      <%= email_field_tag :email, nil, required: true %>
-    </div>
-
-    <div>
-      <%= label_tag :address, "Address" %><br>
-      <%= text_area_tag :address, nil, rows: 3 %>
-    </div>
-
-    <div>
-      <%= label_tag :pincode, "PIN Code" %><br>
-      <%= text_field_tag :pincode, nil %>
-    </div>
-  </fieldset>
-
-  <fieldset style="max-width:640px; margin-top:16px;">
-    <legend>Account owner</legend>
-
-    <div>
-      <%= label_tag :name, "Your Name", for: 'owner_name' %><br>
-      <%= text_field_tag :name, nil, id: 'owner_name', required: true %>
-    </div>
-
-    <div>
-      <%= label_tag :phone, "Phone" %><br>
-      <%= telephone_field_tag :phone, nil %>
-    </div>
-
-    <div>
-      <%= label_tag :password, "Password" %><br>
-      <%= password_field_tag :password, nil, required: true %>
-    </div>
-
-    <div>
-      <%= label_tag :password_confirmation, "Confirm Password" %><br>
-      <%= password_field_tag :password_confirmation, nil, required: true %>
-    </div>
-  </fieldset>
-
-  <div style="margin-top:12px;">
-    <%= submit_tag "Sign up", class: "btn" %>
-  </div>
-<% end %>
-
-<hr>
-<p>Already have an account? <%= link_to "Login", new_session_path %></p>
+  <% end %>
+</div>

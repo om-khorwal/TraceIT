@@ -1,4 +1,4 @@
-<div class="flex flex-col items-center justify-center text-center py-24 bg-gray-50">
+<div class="flex flex-col items-center justify-center text-center bg-gray-50 h-screen  w-full">
   <!-- Headline -->
   <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 leading-tight">
     From Farm to your Plate
@@ -22,11 +22,8 @@
       Hello <%= current_user.name %>! Go to your
       <%= link_to "Dashboard", dashboard_profile_path, class: "text-indigo-600 underline" %>.
     </p>
-  <% else %>
-    <p class="mt-8 text-gray-600">
-      <%= link_to "Login", new_session_path, class: "text-indigo-600 underline" %>
-      or
-      <%= link_to "Sign up", new_registration_path, class: "text-indigo-600 underline" %>
-    </p>
+
   <% end %>
 </div>
+
+

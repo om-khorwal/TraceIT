@@ -9,15 +9,16 @@
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
   </head>
 
-  <body class="font-sans bg-gray-50 text-gray-800 justify-around h-full">
-    <%= render "shared/header" %>
-
-    <main class="max-w-7xl mx-auto px-6 py-10">
-      <%= yield %>
+  <body>
+  
+  <main class="h-full font-sans bg-gray-50 text-gray-800 flex flex-col w-full">
+  <%= render "shared/header" %>
+        <%= yield %>
+  <%= render "shared/footer" %>
     </main>
 
-    <%= render "shared/footer" %>
   </body>
 </html>

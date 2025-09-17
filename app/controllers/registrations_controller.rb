@@ -1,19 +1,17 @@
+# app/controllers/registrations_controller.rb
 class RegistrationsController < ApplicationController
+  before_action :redirect_if_authenticated, only: %i[new create]
+  before_action :prevent_caching, only: %i[new create]
+
+
   def new
-    @brand = Brand.new
-    @user = User.new
   end
 
   def create
-    ActiveRecord::Base.transaction do
-      @brand = Brand.create!(brand_params)
-      @user = @brand.users.create!(user_params.merge(role: "brand_owner"))
-
-      # set session so user is logged in after signup
-      session[:user_id] = @user.id
-
-      redirect_to dashboard_profile_path, notice: "Welcome to TraceIT!"
-    end
+    brand = Brand.create!(brand_params)
+    user  = brand.users.create!(user_params.merge(role: 'brand_owner'))
+    session[:user_id] = user.id
+    redirect_to dashboard_profile_path, notice: "Account created."
   rescue ActiveRecord::RecordInvalid => e
     flash.now[:alert] = e.record.errors.full_messages.join(", ")
     render :new, status: :unprocessable_entity
@@ -29,3 +27,9 @@ class RegistrationsController < ApplicationController
     params.require(:user).permit(:name, :email, :phone, :password, :password_confirmation)
   end
 end
+
+
+
+
+
+
